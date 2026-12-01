@@ -1,0 +1,35 @@
+{
+ "dev_files": 100,
+ "dev_seed": 44,
+ "python": "3.10.20",
+ "bytes_equal_released": 0,
+ "measures_within_1e-9": 81,
+ "ours": {
+  "n_files": 100,
+  "simple": 9.731965147545656,
+  "weighted": 9.745731958237632
+ },
+ "released_csv_pycsv": {
+  "n_files": 100,
+  "simple": 9.729527200852457,
+  "weighted": 9.746344336758977
+ },
+ "rescored_released": {
+  "pycsv": {
+   "n_files": 100,
+   "simple": 9.729527200852457,
+   "weighted": 9.746344336758977
+  },
+  "pandas": {
+   "n_files": 100,
+   "simple": 9.901064806833674,
+   "weighted": 9.960305932002115
+  },
+  "sqlite": {
+   "n_files": 100,
+   "simple": 9.965025183700327,
+   "weighted": 9.978866131571069
+  }
+ },
+ "per_file_score_sd_ours": 0.16052864531098202
+}

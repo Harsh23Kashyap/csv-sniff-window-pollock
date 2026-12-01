@@ -1,0 +1,12 @@
+{
+ "label": "authored diagnostic",
+ "source": "results/baseline/summary.json (100 dev files)",
+ "per_file_score_sd": 0.16052864531098202,
+ "paired_diff_sd_bound": 0.32105729062196403,
+ "z_alpha_plus_z_beta": 2.8,
+ "mde_at_n100": 0.08989604137414993,
+ "mde_at_n2190": 0.019209608343950826,
+ "n_for_mde_0.05": 324,
+ "dev_gap_pandas_minus_pycsv": 0.17153760598121615,
+ "dev_gap_sqlite_minus_pycsv": 0.23549798284786938
+}

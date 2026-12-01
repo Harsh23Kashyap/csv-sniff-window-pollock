@@ -1,0 +1,65 @@
+{
+ "source": "results/extension/progress.jsonl",
+ "groups": {
+  "table": {
+   "n_files": 12,
+   "full": {
+    "success": 0.9166666666666666,
+    "header_f1": 0.6666666666666666,
+    "record_f1": 0.7823005424160004,
+    "cell_f1": 0.8239704622270945
+   },
+   "prefix1024": {
+    "success": 0.9166666666666666,
+    "header_f1": 0.6666666666666666,
+    "record_f1": 0.7823005424160004,
+    "cell_f1": 0.8239704622270945
+   }
+  },
+  "inconsistent": {
+   "n_files": 728,
+   "full": {
+    "success": 1.0,
+    "header_f1": 0.9993493348756508,
+    "record_f1": 0.9277108433734939,
+    "cell_f1": 0.9907529722589009
+   },
+   "prefix1024": {
+    "success": 1.0,
+    "header_f1": 0.9993493348756508,
+    "record_f1": 0.9277108433734939,
+    "cell_f1": 0.9907529722589009
+   }
+  },
+  "structural": {
+   "n_files": 806,
+   "full": {
+    "success": 1.0,
+    "header_f1": 0.9960717703127571,
+    "record_f1": 0.9241147762717848,
+    "cell_f1": 0.9880262844782435
+   },
+   "prefix1024": {
+    "success": 1.0,
+    "header_f1": 0.9960717703127571,
+    "record_f1": 0.9159381491678359,
+    "cell_f1": 0.9870472616296165
+   }
+  }
+ },
+ "dialect_changed": 107,
+ "nonzero_diff": 106,
+ "changed_without_score_change": [
+  "file_quotation_char_0x27.csv"
+ ],
+ "nonzero_without_dialect_change": [],
+ "nonzero_by_prefix": {
+  "row_extra": 90,
+  "row_less": 14,
+  "file_field": 2
+ },
+ "application_errors": {
+  "full": 1,
+  "prefix1024": 1
+ }
+}

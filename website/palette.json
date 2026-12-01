@@ -1,0 +1,18 @@
+{"pairs": [
+ {"name": "light text on sheet", "fg": "#1d1f1a", "bg": "#fbfaf6", "kind": "text"},
+ {"name": "light muted on sheet", "fg": "#4d5247", "bg": "#fbfaf6", "kind": "text"},
+ {"name": "light accent on sheet", "fg": "#19663f", "bg": "#fbfaf6", "kind": "text"},
+ {"name": "light text on band", "fg": "#1d1f1a", "bg": "#e7f1e8", "kind": "text"},
+ {"name": "light accent on band", "fg": "#19663f", "bg": "#e7f1e8", "kind": "text"},
+ {"name": "light worse on sheet", "fg": "#8a3b12", "bg": "#fbfaf6", "kind": "text"},
+ {"name": "light button text on accent", "fg": "#ffffff", "bg": "#19663f", "kind": "text"},
+ {"name": "light hairline on sheet", "fg": "#7d8475", "bg": "#fbfaf6", "kind": "ui"},
+ {"name": "dark text on sheet", "fg": "#e8e6dc", "bg": "#14170f", "kind": "text"},
+ {"name": "dark muted on sheet", "fg": "#b4b8a8", "bg": "#14170f", "kind": "text"},
+ {"name": "dark accent on sheet", "fg": "#7fd0a2", "bg": "#14170f", "kind": "text"},
+ {"name": "dark text on band", "fg": "#e8e6dc", "bg": "#1d2a20", "kind": "text"},
+ {"name": "dark accent on band", "fg": "#7fd0a2", "bg": "#1d2a20", "kind": "text"},
+ {"name": "dark worse on sheet", "fg": "#f0a57a", "bg": "#14170f", "kind": "text"},
+ {"name": "dark button text on accent", "fg": "#14170f", "bg": "#7fd0a2", "kind": "text"},
+ {"name": "dark hairline on sheet", "fg": "#6f7865", "bg": "#14170f", "kind": "ui"}
+]}

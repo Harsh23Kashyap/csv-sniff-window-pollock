@@ -1,0 +1,13 @@
+[project]
+name = "pollock-pycsv-sniff"
+version = "0.1.0"
+requires-python = "==3.10.*"
+dependencies = [
+  "chardet==4.0.0",
+  "multiset==3.0.1",
+  "price-parser==0.3.4",
+  "python-dateutil==2.9.0.post0",
+  "joblib==1.4.2",
+  "numpy==1.26.4",
+  "pytest==8.3.4",
+]

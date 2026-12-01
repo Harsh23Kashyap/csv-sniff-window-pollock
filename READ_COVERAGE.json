@@ -1,0 +1,117 @@
+{
+ "paper": {
+  "title": "Pollock: A Data Loading Benchmark",
+  "version": "PVLDB 16(8):1870-1882, 2023, DOI 10.14778/3594512.3594518",
+  "url": "https://www.vldb.org/pvldb/vol16/p1870-vitagliano.pdf",
+  "pdf_sha256": "7c4c3e4517a5934d918d51e51f127067c60769ee9d6746166053d00a31a68321"
+ },
+ "depth": "express",
+ "sections_read": [
+  "Abstract",
+  "1 Ingesting raw data",
+  "3.2 source file design (page 1874)",
+  "3.3 Pollution design",
+  "3.4 Metrics design",
+  "4 Benchmarking results (4.1 to 4.5)",
+  "5 Related work",
+  "6 Conclusions"
+ ],
+ "sections_skimmed": [
+  "2 The pollution framework",
+  "3.1 Survey",
+  "References"
+ ],
+ "pages_total": 13,
+ "pages_read": 9,
+ "pages_skimmed": 4,
+ "pages_read_list": [
+  1870,
+  1874,
+  1875,
+  1876,
+  1877,
+  1878,
+  1879,
+  1880,
+  1881
+ ],
+ "pages_skimmed_list": [
+  1871,
+  1872,
+  1873,
+  1882
+ ],
+ "figures_total": 4,
+ "figures_inspected": [
+  "Figure 4 (benchmarking process, viewed as a rendered image of page 1876)",
+  "Table 3",
+  "Table 4",
+  "Table 5",
+  "Table 6",
+  "Table 7"
+ ],
+ "code": {
+  "repo": "https://github.com/HPI-Information-Systems/Pollock",
+  "commit": "bd2a646f4cf55d2bd4e76df511c9c9f675ae7bcc",
+  "license": "MIT",
+  "files_read": [
+   {
+    "path": "sut/pycsv/pycsv.py",
+    "lines": 57
+   },
+   {
+    "path": "evaluate.py",
+    "lines": 152
+   },
+   {
+    "path": "pollock/metrics.py",
+    "lines": 114
+   },
+   {
+    "path": "sut/utils.py",
+    "lines": 40
+   },
+   {
+    "path": "README.md",
+    "lines": 120
+   },
+   {
+    "path": "requirements.txt",
+    "lines": 12
+   },
+   {
+    "path": "LICENSE",
+    "lines": 5
+   }
+  ]
+ },
+ "excluded": [
+  {
+   "path": "pollock/polluters_base.py, pollock/polluters_stdlib.py, pollute_main.py",
+   "reason": "pollution generation; the polluted files ship in the repo, so generation is not on the reproduced path"
+  },
+  {
+   "path": "pollock/data_types.py, pollock/timeparser.py",
+   "reason": "cell normalisation called by metrics.py; not read at express depth, flagged as an open question"
+  },
+  {
+   "path": "sut/* other than pycsv and utils.py",
+   "reason": "other systems under test, not reproduced"
+  },
+  {
+   "path": "survey/, open_data_crawl/, paper_tables.py",
+   "reason": "survey and table formatting, not on the Table 6 PyCsv path"
+  },
+  {
+   "path": "results/",
+   "reason": "released outputs of all systems; kept for a released-output replay comparison, not read line by line"
+  }
+ ],
+ "open_questions": [
+  "Does Python 3.14's csv.Sniffer behave as Python 3.10.5 did on the 2,289 polluted files, and how far does the PyCsv score move?",
+  "metrics.py normalises header and record cells with normalize_cell but compares raw, unnormalised cells for the cell measures; the paper says cells are normalised. Which one produced Table 6?",
+  "requirements.txt pins pandas 1.2.2 while the paper reports Pandas 1.4.3; which pins produced the released results?",
+  "The repo copy paper.pdf (sha256 0436b0e7...) differs in bytes from the vldb.org PDF; content differences not checked.",
+  "README.md now reports DuckDB 1.2 and a later-added loader; are the PyCsv rows in results/ unchanged since publication?"
+ ]
+}

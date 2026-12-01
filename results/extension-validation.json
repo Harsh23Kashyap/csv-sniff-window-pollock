@@ -1,0 +1,149 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension/progress.jsonl": "7db56e643fabdee9d98d6038a3170bf26bdccbc7711c36f783942436c9eb40e0",
+  "results/extension/summary.json": "af3e8d924d93e087d478c097e6d5a9f413c9a5c0509af69fd9afb1a39a97cf1b"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "input hashes match environment/inputs.sha256",
+   "ok": true,
+   "detail": "6876 of 6876 match"
+  },
+  {
+   "name": "converted file exists for every cohort file and arm",
+   "ok": true,
+   "detail": "4380 of 4380; cohort 2190 of 2290"
+  },
+  {
+   "name": "line count = 2 x cohort",
+   "ok": true,
+   "detail": "4380 lines, 2190 files"
+  },
+  {
+   "name": "order and pairing match sorted cohort",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "membership equals protocol cohort (all files minus seed-44 dev slice)",
+   "ok": true,
+   "detail": "0 extra, 0 missing"
+  },
+  {
+   "name": "10 measures per row, each in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "measures equal authors' metrics rescored from converted files",
+   "ok": true,
+   "detail": "414 file-arm pairs rescored, 0 mismatched []"
+  },
+  {
+   "name": "full simple, weighted and n match summary",
+   "ok": true,
+   "detail": "simple 9.723834049032, weighted 9.434921807589, n 2190"
+  },
+  {
+   "name": "prefix1024 simple, weighted and n match summary",
+   "ok": true,
+   "detail": "simple 9.712174004962, weighted 9.389046506406, n 2190"
+  },
+  {
+   "name": "primary mean paired difference matches summary",
+   "ok": true,
+   "detail": "-0.011660044069212 over 2190 files"
+  },
+  {
+   "name": "identity: mean diff = prefix simple minus full simple",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant, better, worse counts match",
+   "ok": true,
+   "detail": "106 = 0 + 106"
+  },
+  {
+   "name": "dialect-changed count matches",
+   "ok": true,
+   "detail": "107"
+  },
+  {
+   "name": "mechanism count matches and equals discordant count",
+   "ok": true,
+   "detail": "106 of 106"
+  },
+  {
+   "name": "95% bootstrap interval within 1e-3 of summary (independent resample stream)",
+   "ok": true,
+   "detail": "ours [-0.013875, -0.009569] vs [-0.013782, -0.009556]"
+  },
+  {
+   "name": "verdict by protocol rule matches summary",
+   "ok": true,
+   "detail": "tie"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two files",
+   "rejected": true,
+   "failed_checks": [
+    "order and pairing match sorted cohort"
+   ]
+  },
+  {
+   "name": "score change on one file (cell_f1 - 0.001)",
+   "rejected": true,
+   "failed_checks": [
+    "prefix1024 simple, weighted and n match summary",
+    "primary mean paired difference matches summary",
+    "discordant, better, worse counts match",
+    "mechanism count matches and equals discordant count"
+   ]
+  },
+  {
+   "name": "membership change (one file renamed out of cohort)",
+   "rejected": true,
+   "failed_checks": [
+    "order and pairing match sorted cohort",
+    "membership equals protocol cohort (all files minus seed-44 dev slice)",
+    "full simple, weighted and n match summary",
+    "prefix1024 simple, weighted and n match summary"
+   ]
+  },
+  {
+   "name": "label flip of arms on discordant file file_field_delimiter_0x3B.csv",
+   "rejected": true,
+   "failed_checks": [
+    "measures equal authors' metrics rescored from converted files",
+    "full simple, weighted and n match summary",
+    "prefix1024 simple, weighted and n match summary",
+    "primary mean paired difference matches summary",
+    "discordant, better, worse counts match"
+   ]
+  }
+ ],
+ "recomputed": {
+  "full_simple": 9.723834049031577,
+  "full_weighted": 9.43492180758887,
+  "prefix1024_simple": 9.712174004962364,
+  "prefix1024_weighted": 9.389046506406496,
+  "primary_endpoint": -0.011660044069212432,
+  "n_files": 2190,
+  "discordant": 106,
+  "treatment_better": 0,
+  "treatment_worse": 106,
+  "dialect_changed": 107,
+  "mechanism": 106,
+  "ci95": [
+   -0.013875120465082718,
+   -0.00956926887285183
+  ],
+  "verdict": "tie"
+ },
+ "scope": "rescored 414 of 4380 file-arm outputs with the authors' metrics.py (107 dialect-changed files x 2 arms plus 100 random seed-7 files x 2); all other checks cover every row"
+}

@@ -1,0 +1,165 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Over 2,190 files, sniffing only the first 1,024 characters changes PyCsv's mean per-file Pollock score by -0.0117 points (95% interval -0.0138 to -0.0096) against sniffing the whole file.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/primary/mean_diff",
+    "results/extension/summary.json#/primary/ci95",
+    "results/extension/summary.json#/primary/n_files"
+   ],
+   "display_values": [
+    "2,190",
+    "1,024",
+    "-0.0117",
+    "95%",
+    "-0.0138",
+    "-0.0096"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "By the rule sealed before the run, this is a tie: the interval lies inside the plus or minus 0.02 point margin.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/primary/verdict",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.02"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The effect is small and one-sided: 106 of 2,190 files score differently, all 106 lower with the 1,024-character window and 0 higher.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/primary/discordant",
+    "results/extension/summary.json#/primary/treatment_worse",
+    "results/extension/summary.json#/primary/treatment_better"
+   ],
+   "display_values": [
+    "106",
+    "2,190",
+    "1,024",
+    "0"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "All 106 files whose score changed also changed detected dialect; dialect changed on 107 files.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/primary/mechanism_nonzero_with_dialect_change",
+    "results/extension/summary.json#/dialect_changed_files"
+   ],
+   "display_values": [
+    "106",
+    "107"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Simple Pollock score: whole file 9.7238, 1,024-character window 9.7122; weighted: 9.4349 and 9.3890.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/summary.json#/arms/full/simple",
+    "results/extension/summary.json#/arms/prefix1024/simple",
+    "results/extension/summary.json#/arms/full/weighted",
+    "results/extension/summary.json#/arms/prefix1024/weighted"
+   ],
+   "display_values": [
+    "9.7238",
+    "1,024",
+    "9.7122",
+    "9.4349",
+    "9.3890"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Only the structural group (806 files) moves: record F1 0.9241 to 0.9159, cell F1 0.9880 to 0.9870.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-groups.json#/groups/structural"
+   ],
+   "display_values": [
+    "806",
+    "0.9241",
+    "0.9159",
+    "0.9880",
+    "0.9870"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "A separate validator passed 16 of 16 checks and rejected 4 of 4 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "16",
+    "4"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A clean rerun matched the first run on 4,380 of 4,380 rows with 0 differences.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/rows_compared",
+    "results/rerun.json#/differences"
+   ],
+   "display_values": [
+    "4,380",
+    "0"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On a 100-file slice our loader scores 9.7320 against 9.7295 from the authors' released measures, and rescored released outputs keep the paper's order: PyCsv 9.73, Pandas 9.90, SQLite 9.97.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline/summary.json"
+   ],
+   "display_values": [
+    "100",
+    "9.7320",
+    "9.7295",
+    "9.73",
+    "9.90",
+    "9.97"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "0 of 100 slice outputs match the released PyCsv outputs byte for byte, 66 of 100 after normalising line ends.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "results/baseline/summary.json"
+   ],
+   "display_values": [
+    "0",
+    "100",
+    "66"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "Not run: a full 2,290-file reproduction of Table 6 with our loader, and other window sizes.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "2,290",
+    "6"
+   ]
+  }
+ ]
+}

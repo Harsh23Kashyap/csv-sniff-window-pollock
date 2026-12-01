@@ -1,0 +1,30 @@
+{
+ "cohort": "all files minus the 100-file dev slice (seed 44)",
+ "python": "3.10.20",
+ "arms": {
+  "full": {
+   "n_files": 2190,
+   "simple": 9.723834049031437,
+   "weighted": 9.43492180758914
+  },
+  "prefix1024": {
+   "n_files": 2190,
+   "simple": 9.712174004962224,
+   "weighted": 9.389046506406691
+  }
+ },
+ "dialect_changed_files": 107,
+ "primary": {
+  "n_files": 2190,
+  "mean_diff": -0.011660044069212415,
+  "ci95": [
+   -0.013781729182331363,
+   -0.009555775901702892
+  ],
+  "discordant": 106,
+  "treatment_better": 0,
+  "treatment_worse": 106,
+  "mechanism_nonzero_with_dialect_change": 106,
+  "verdict": "tie"
+ }
+}

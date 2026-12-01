@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>How much of a CSV file does PyCsv's sniffer need to see?</title>
+  <meta name="description" content="An independent study of the Pollock data loading benchmark: PyCsv sniffing the whole file against sniffing the first 1,024 characters, over 2,190 polluted CSV files.">
+  <script type="module" crossorigin src="/csv-sniff-window-pollock/assets/main-BhBAxxoG.js"></script>
+  <link rel="stylesheet" crossorigin href="/csv-sniff-window-pollock/assets/main-D9BPrufd.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Study of a Pollock benchmark result</p>
+  </header>
+  <main id="main">
+    <p id="status" class="loading" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs <code>data.json</code> next to this page; check the connection or the file and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="lead" aria-labelledby="question">
+        <h1 id="question">Does PyCsv need the whole file to guess a CSV dialect?</h1>
+        <p class="standfirst">The Pollock benchmark scores how well CSV loaders read 2,290 files with deliberate format errors. Its PyCsv loader hands the whole file to Python's <code>csv.Sniffer</code>. The Python documentation example hands it only the first 1,024 characters. We ran both on the same 2,190 files.</p>
+        <div class="lead-grid">
+          <div class="finding">
+            <h2 class="label">Finding: first 1,024 characters against the whole file</h2>
+            <p class="figure" id="hero-diff"></p>
+            <p id="hero-finding"></p>
+            <p id="hero-verdict"></p>
+            <h2 class="label">Control beside it: the paper's whole-file setting against a window of the first 1,024 characters</h2>
+            <p id="hero-control"></p>
+          </div>
+          <figure class="example" aria-labelledby="example-cap">
+            <figcaption id="example-cap">Saved example: one polluted file, first 1,024 characters shaded</figcaption>
+            <div id="hero-ruler"></div>
+            <p id="hero-example"></p>
+            <button type="button" class="primary" id="open-example">Open this file in the inspector</button>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="paper">
+        <h2 id="paper">The paper: Pollock, a data loading benchmark</h2>
+        <p>Vitagliano, Hameed, Jiang, Reisener, Wu and Naumann built Pollock to measure how well real loaders cope with CSV files that break the format in one way each: a different delimiter or quote character for the whole file, an extra quote in one row, a missing separator in another. They start from one clean source file, write polluted variants of it, load each one with every system under test and compare the loaded table with the clean version.</p>
+        <p>Each file gets ten measures: whether loading succeeded, and precision, recall and F1 for the header, the records and the cells. Their sum, out of ten, is the file's Pollock score. The simple score averages files equally; the weighted score weights each file by how often its pollution turned up in the authors' survey of real CSV files.</p>
+        <h3>Reproduction on a 100-file slice, our loader against the released outputs</h3>
+        <p data-claim="C9"></p>
+        <p data-claim="C10"></p>
+        <h3>Not reproduced</h3>
+        <p data-claim="C11"></p>
+      </section>
+
+      <section aria-labelledby="ours">
+        <h2 id="ours">Our study: sniffing the first 1,024 characters instead of the whole file</h2>
+        <p>The only change is how much text <code>csv.Sniffer</code> sees before it guesses the delimiter, quote character and quoting rules. Both arms then parse the whole file with the guessed dialect and are scored with the authors' metric code. The comparison and its tie rule were sealed before the run.</p>
+        <h3>Whole file against first 1,024 characters, 2,190 files</h3>
+        <p data-claim="C1"></p>
+        <figure class="chart" aria-labelledby="chart-cap">
+          <figcaption id="chart-cap">Mean per-file score change with its 95% interval, against the sealed tie margin</figcaption>
+          <div id="chart"></div>
+          <p class="chart-text" id="chart-text"></p>
+        </figure>
+        <p data-claim="C2"></p>
+        <p data-claim="C3"></p>
+        <p data-claim="C4"></p>
+        <p data-claim="C5"></p>
+        <p class="note">The tie margin was set for the simple score. On the weighted score the gap is wider than the margin, so the tie verdict holds for the simple score only.</p>
+        <h3>By pollution group, first 1,024 characters against the whole file</h3>
+        <p data-claim="C6"></p>
+        <h3>Checks on the run over 2,190 files</h3>
+        <p data-claim="C7"></p>
+        <p data-claim="C8"></p>
+      </section>
+
+      <section aria-labelledby="inspector-h" id="inspector">
+        <h2 id="inspector-h">File inspector: the 107 files whose detected dialect changed</h2>
+        <p>Pick a file to see what each arm guessed, where the file's first doubled quote sits against a window of the first 1,024 characters, and how each of the ten measures moved. Per-file values come from the validated run log.</p>
+        <div class="controls">
+          <fieldset class="filter">
+            <legend>Show</legend>
+            <label><input type="radio" name="filter" value="all" checked> All 107</label>
+            <label><input type="radio" name="filter" value="changed"> Score changed (106)</label>
+            <label><input type="radio" name="filter" value="same"> Score unchanged</label>
+          </fieldset>
+          <label class="pick">File <select id="case-select"></select></label>
+          <div class="play">
+            <button type="button" id="play">Walk through the list</button>
+            <button type="button" id="pause">Pause</button>
+            <span id="playstate" aria-live="polite">paused</span>
+          </div>
+        </div>
+        <div id="case" class="case" aria-live="polite"></div>
+        <div class="case-actions">
+          <button type="button" id="only-diff" aria-pressed="false">Only measures that differ</button>
+          <button type="button" class="primary" id="export">Export this case</button>
+          <p class="hint">The export carries the data hash and claim ids. Check it with <code>python3 website/tools/check_export.py &lt;file&gt;</code>.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="more" class="disclosures">
+        <h2 id="more">Methods, evidence and sources</h2>
+        <details>
+          <summary>Methods and limits</summary>
+          <p>Cohort: every benchmark file except a 100-file development slice drawn before the run. Both arms run in one process on the same files with the same interpreter. The primary endpoint is the mean paired per-file difference with a bootstrap interval; a tie needs the whole interval inside the margin. A mechanism check asks whether every file whose score changed also changed dialect.</p>
+          <p>Limits: one loader, one window size, one Python version, which is not the paper's. Files from one pollution type share a generator, and no clustering correction was applied. The released PyCsv outputs do not match the inputs at the pinned commit byte for byte, so the full-set numbers are not a reproduction of the paper's table.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <ul class="evidence" id="evidence"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: <a href="https://www.vldb.org/pvldb/vol16/p1870-vitagliano.pdf">Pollock: A Data Loading Benchmark, PVLDB</a>, CC BY-NC-ND.</li>
+            <li>Code and benchmark files: <a href="https://github.com/HPI-Information-Systems/Pollock/tree/bd2a646f4cf55d2bd4e76df511c9c9f675ae7bcc">HPI-Information-Systems/Pollock at the pinned commit</a>, MIT License, copyright Gerardo Vitagliano. File excerpts in the inspector come from these files.</li>
+            <li>Sniffing the first 1,024 characters follows the <a href="https://docs.python.org/3.10/library/csv.html">Python csv documentation example</a>.</li>
+            <li>Design review used Unslop by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer id="footer" hidden>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Pollock: A Data Loading Benchmark (Vitagliano et al.); not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/csv-sniff-window-pollock">Source and supplied research evidence</a></p></body>
+</html>

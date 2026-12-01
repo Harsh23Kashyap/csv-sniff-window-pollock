@@ -1,0 +1,18 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-044-inspector"],
+  "colorSchemes": ["dark"],
+  "steps": [
+    {"name": "filter unchanged score", "actions": [{"click": "input[name=filter][value=same]"}], "expect": [{"text": ["#case h3", "file_quotation_char_0x27.csv"]}]},
+    {"name": "select a changed file", "actions": [{"click": "input[name=filter][value=changed]"}, {"select": ["#case-select", "file_field_delimiter_0x3B.csv"]}], "expect": [{"text": ["#case h3", "file_field_delimiter_0x3B.csv"]}, {"visible": "#case mark"}]},
+    {"name": "compare only differing measures", "actions": [{"click": "#only-diff"}], "expect": [{"text": ["#only-diff", "Only measures"]}, {"visible": "#case table.num tfoot"}]},
+    {"name": "open example from first screen", "actions": [{"click": "#open-example"}], "expect": [{"text": ["#case h3", "row_extra_quote10_col7.csv"]}]},
+    {"name": "open methods", "actions": [{"click": "summary"}], "expect": [{"visible": "details p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}
