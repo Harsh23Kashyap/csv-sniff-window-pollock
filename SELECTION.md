@@ -1,6 +1,5 @@
 # Paper selection: Eugene Wu, Columbia
 
-Checked: 2026-12-01. Speed-first rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes the feasibility gate. No pre-screen file exists at `tracker/eligibility/eugene-wu-columbia.json` on 2026-12-01, so nothing was inherited. Candidates come from the publication list on https://www.cs.columbia.edu/~ewu/. He did not name or offer a paper.
 
 ## Candidate 1: Pollock: A Data Loading Benchmark
 
