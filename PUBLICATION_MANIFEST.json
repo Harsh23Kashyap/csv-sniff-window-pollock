@@ -10588,6 +10588,6 @@
   "website/tools/README.md": "c71fe182107e17fd00eb6184a4c742927c2405b4cda60752092be5f8c217e8c9",
   "website/tools/check_export.py": "a716cc80bbeb215813643d6965789a98ce71c8d2644314507fd207127a76f60d",
   "website/tsconfig.json": "24d472718df07f65d8cbebe7ea2462276ec309992bf73570b922a7dbab8576d9",
-  "website/vite.config.ts": "407b68b9750ce3756c8faa6354f09863f1df544f55a2cf5a1815e2e16163bbbb",
+  "website/vite.config.ts": "1b9b45f1d4f34b01959aae1a3e6251ccc27cda4a31690a8ec45362c7630859c9",
   ".gitattributes": "fdc46293087ee2a0936bb119e5a7c0d6a6e76f13609a4bb291ede5cf61de4a52"
 }
