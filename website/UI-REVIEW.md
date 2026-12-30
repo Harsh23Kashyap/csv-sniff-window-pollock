@@ -22,6 +22,7 @@
 1. Removed the stale process-credit sentence from the root README and replaced the old QA screenshots that displayed it.
 2. Added website and repository links beside the project title in the README.
 3. Corrected the evidence disclosure for the clean rerun and changed the data builder to compare the saved run files directly in a temporary report.
+4. Added a project-path-safe SVG favicon. The final Lighthouse run found no browser-console errors.
 
 ## Detailed findings
 
