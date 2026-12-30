@@ -2,6 +2,9 @@
 import hashlib
 import json
 import os
+import subprocess
+import sys
+import tempfile
 
 PKG = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 OUT = os.path.join(os.path.dirname(__file__), "..", "public", "data.json")
@@ -23,6 +26,21 @@ def input_hashes():
         digest, rel = line.split(None, 1)
         out[rel.strip()] = digest
     return out
+
+
+def verify_clean_rerun():
+    validator = os.path.join(PKG, "validate", "compare_rerun.py")
+    with tempfile.TemporaryDirectory(prefix="pollock-rerun-") as temp:
+        report = os.path.join(temp, "rerun.json")
+        subprocess.run(
+            [sys.executable, validator, "results/extension", "results/rerun-2/extension", report],
+            cwd=PKG,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        rec = json.load(open(report))
+    assert rec["matched"] is True and not rec["differences"], "clean rerun did not match"
 
 
 def rows_by_file():
@@ -73,8 +91,7 @@ def main():
         assert rec["passed"] is True, f"{name} did not pass"
         for rel, digest in rec["inputs"].items():
             assert sha256(os.path.join(PKG, rel)) == digest, f"{rel} changed after {name}"
-    rerun = json.load(open(os.path.join(PKG, "results", "rerun.json")))
-    assert rerun.get("matched") is True and not rerun.get("differences"), "clean rerun did not match"
+    verify_clean_rerun()
     claims = json.load(open(os.path.join(PKG, "claims.json")))["claims"]
     hashes = input_hashes()
     rows = rows_by_file()

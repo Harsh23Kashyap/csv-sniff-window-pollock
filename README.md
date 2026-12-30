@@ -1,5 +1,9 @@
 # CSV sniff window and PyCsv's score on the Pollock benchmark
 
+Published explorer: [website](https://harsh23kashyap.github.io/csv-sniff-window-pollock/)
+
+Source code and saved evidence: [GitHub repository](https://github.com/Harsh23Kashyap/csv-sniff-window-pollock)
+
 This project reruns one loader from the Pollock data-loading benchmark (Vitagliano, Hameed, Jiang, Reisener, Wu, Naumann, "Pollock: A Data Loading Benchmark", PVLDB 16(8), 2023; code and data at https://github.com/HPI-Information-Systems/Pollock, commit bd2a646f4cf55d2bd4e76df511c9c9f675ae7bcc) and tests one setting the paper fixes.
 
 ## Question
@@ -68,6 +72,6 @@ npm run preview
 
 Our code is MIT (`LICENSE`). Pollock code and benchmark files are MIT, copyright Gerardo Vitagliano; the paper is CC BY-NC-ND 4.0 and is described here in our own words. Details in `THIRD_PARTY_NOTICES.md` and `DATA_AND_LICENSES.md`.
 
-## Assistance and affiliation
+## Affiliation
 
-Harsh Kashyap built this with help from an AI coding assistant for code, runs and drafting; every number comes from the runs recorded in `results/`. This project is not affiliated with or endorsed by the Pollock authors, the Hasso Plattner Institute or Columbia University.
+This project is independent and is not affiliated with or endorsed by the Pollock authors, the Hasso Plattner Institute or Columbia University.

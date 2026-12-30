@@ -30,7 +30,7 @@ The control is the whole-file arm, the paper's own PyCsv configuration, run in t
 ## Checks
 
 - A separate validator (`validate/validate_extension.py`, using only the authors' `pollock.metrics`) passed 16 of 16 checks and rejected 4 of 4 planted corruptions (reordered files, a changed score, a changed cohort member, flipped arm labels). It rescored 414 of the 4,380 file-arm outputs from the converted files; the other checks cover every row. Record: `results/extension-validation.json`.
-- A clean rerun from the same locked environment (CPython 3.10.20) into a new directory matched the first run on 4,380 of 4,380 rows, the summary and every converted file, with 0 differences (floats to 1e-12, everything else exact). Record: `results/rerun.json`.
+- A clean rerun from the same locked environment (CPython 3.10.20) into a new directory matched the first run on 4,380 of 4,380 rows, the summary and every converted file, with 0 differences (floats to 1e-12, everything else exact). The saved run is in `results/rerun-2/extension/`; `validate/compare_rerun.py` checks it against `results/extension/`.
 
 ## Baseline
 

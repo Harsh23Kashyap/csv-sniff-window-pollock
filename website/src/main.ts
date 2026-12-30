@@ -29,7 +29,7 @@ const EVIDENCE: Record<string, string> = {
   C1: "results/extension/summary.json (primary)", C2: "results/extension/summary.json (verdict) and PROTOCOL.md",
   C3: "results/extension/summary.json (discordant files)", C4: "results/extension/summary.json (mechanism check)",
   C5: "results/extension/summary.json (arms)", C6: "results/extension-groups.json", C7: "results/extension-validation.json",
-  C8: "results/rerun.json", C9: "BASELINE_FIDELITY.md and results/baseline/summary.json",
+  C8: "results/rerun-2/extension/ and validate/compare_rerun.py", C9: "BASELINE_FIDELITY.md and results/baseline/summary.json",
   C10: "BASELINE_FIDELITY.md and results/baseline/summary.json", C11: "PROTOCOL.md",
 };
 
