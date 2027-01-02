@@ -99,3 +99,5 @@ summary { cursor: pointer; display: flex; align-items: center; font-family: var(
 .evidence { font-family: var(--mono); font-size: 0.875rem; }
 footer { border-top: 1px solid var(--rule); padding-top: 1rem; padding-bottom: 2rem; color: var(--muted); font-size: 0.9375rem; }
 #error { padding: 2rem 0; }
+
+.interval.compact-interval { min-width: 0; max-width: 32rem; }

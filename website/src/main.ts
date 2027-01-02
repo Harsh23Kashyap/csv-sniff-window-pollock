@@ -149,14 +149,18 @@ function measuresTable(c: Case, data: Data, onlyDiff: boolean): HTMLElement {
   return region;
 }
 
+const compactInterval = matchMedia("(max-width: 760px)");
+
 function chart(data: Data): void {
   // Values come from claim C1 (mean and interval) and C2 (margin); the claim text is parsed so the chart cannot drift from it.
   const c1 = data.claims.find((x) => x.id === "C1")!.display_values;
   const margin = Number(data.claims.find((x) => x.id === "C2")!.display_values[0]);
   const mean = Number(c1[2]), lo = Number(c1[4]), hi = Number(c1[5]);
-  const W = 640, H = 120, pad = 40, span = 0.03;
+  const compact = compactInterval.matches;
+  const W = compact ? 250 : 640;
+  const H = 120, pad = compact ? 20 : 40, span = 0.03;
   const x = (v: number) => pad + ((v + span) / (2 * span)) * (W - 2 * pad);
-  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: "interval",
+  const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", class: compact ? "interval compact-interval" : "interval",
     "aria-label": `Mean change ${c1[2]} points, 95% interval ${c1[4]} to ${c1[5]}, inside the tie margin of minus to plus ${margin}` });
   s.append(svg("rect", { x: x(-margin), y: 20, width: x(margin) - x(-margin), height: 60, class: "c-margin" }));
   s.append(svg("line", { x1: x(0), x2: x(0), y1: 14, y2: 86, class: "c-zero" }));
@@ -172,7 +176,7 @@ function chart(data: Data): void {
   region.setAttribute("aria-label", "Interval chart");
   region.tabIndex = 0;
   region.append(s);
-  $("#chart").append(region);
+  $("#chart").replaceChildren(region);
   $("#chart-text").textContent = `Dot: mean change ${c1[2]} points. Bar: 95% interval, ${c1[4]} to ${c1[5]}. Shaded band: tie margin, ${margin} points either side of 0. Points on the file score, which runs from zero to ten; negative means the 1,024-character window scored lower.`;
 }
 
@@ -188,6 +192,7 @@ function render(data: Data): void {
   $("#hero-verdict").textContent = claim(data, "C2");
   $("#hero-control").textContent = claim(data, "C5");
   chart(data);
+  compactInterval.onchange = () => chart(data);
 
   const ev = $("#evidence");
   for (const c of data.claims) ev.append(el("li", `${c.id}: ${EVIDENCE[c.id] ?? "claims.json"}`));
