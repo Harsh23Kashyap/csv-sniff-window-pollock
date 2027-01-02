@@ -8,6 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg">
   <title>How much of a CSV file does PyCsv's sniffer need to see?</title>
   <meta name="description" content="An independent study of the Pollock data loading benchmark: PyCsv sniffing the whole file against sniffing the first 1,024 characters, over 2,190 polluted CSV files.">
+<style>.opening-jump{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:0.2em}</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -23,6 +24,7 @@
     <div id="app" hidden>
       <section class="lead" aria-labelledby="question">
         <h1 id="question">Does PyCsv need the whole file to guess a CSV dialect?</h1>
+          <p><a class="opening-jump" href="#inspector">Compare saved CSV cases</a></p>
         <p class="standfirst">The Pollock benchmark scores how well CSV loaders read 2,290 files with deliberate format errors. Its PyCsv loader hands the whole file to Python's <code>csv.Sniffer</code>. The Python documentation example hands it only the first 1,024 characters. We ran both on the same 2,190 files.</p>
         <div class="lead-grid">
           <div class="finding">
@@ -75,7 +77,7 @@
         <p data-claim="C8"></p>
       </section>
 
-      <section aria-labelledby="inspector-h" id="inspector">
+      <section aria-labelledby="inspector-h" id="inspector" tabindex="-1">
         <h2 id="inspector-h">File inspector: the 107 files whose detected dialect changed</h2>
         <p>Pick a file to see what each arm guessed, where the file's first doubled quote sits against a window of the first 1,024 characters, and how each of the ten measures moved. Per-file values come from the validated run log.</p>
         <div class="controls">
